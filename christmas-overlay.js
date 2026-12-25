@@ -59,6 +59,10 @@
     body.xmas .rl.ct { border-color: #b59b4c; }
     body.xmas .c.ph { background-color: #243e31; }
     body.xmas .c.ph[data-v="0"] { background: #2d4c3d; }
+    body.xmas .lh .inst-sel {
+      background: rgba(246, 211, 121, 0.09);
+      border-color: rgba(246, 211, 121, 0.42);
+    }
     body.xmas .recipe {
       background: linear-gradient(135deg, rgba(20, 44, 33, 0.85), rgba(13, 28, 21, 0.92));
       border-color: rgba(246, 211, 121, 0.28);

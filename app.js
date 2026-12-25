@@ -1503,6 +1503,7 @@
   function syncEuclid() {
     const row = S.drums.rows[selRow], k = row.c.slice(0, row.len).filter(v => v && v !== 3).length;
     $('reTitle').textContent = `${sndName(row.snd)} row`;
+    if ($('drumTopLbl')) $('drumTopLbl').textContent = `Row ${selRow + 1} instrument`;
     $('euK').max = row.len; $('euK').value = k; $('euKo').textContent = k;
     const name = EU[`${k},${row.len}`]; $('euName').textContent = name ? `E(${k},${row.len}): ${name}` : `E(${k},${row.len})`;
     $('reMute').setAttribute('aria-pressed', row.mute ? 'true' : 'false'); $('reMute').textContent = row.mute ? 'Row muted' : 'Mute row';
@@ -1541,6 +1542,7 @@
     const families = I.groups.map(([g, label]) => [label, I.list.filter(x => x.group === g).map(x => x.id)]);
     fill('leadVoice', T.LEAD_V, 'm', families); fill('padVoice', T.PAD_V, 'c', families); fill('bassVoice', T.BASS_V, 'b', families);
     fill('reSnd', T.SOUNDS, 'd', I.drumGroups.map(([label, list]) => [label, list.map(x => x[0])]));
+    if ($('drumTopSnd')) $('drumTopSnd').innerHTML = $('reSnd').innerHTML;
   }
   function fillSelects() {
     $('scene').innerHTML = '<option value="">Choose a scene…</option>'
@@ -1816,9 +1818,10 @@
   });
   // a song that comes with settings kept behind "More" opens that panel, so you can see them
   const showSettings = () => {
-    const L = S.lead, B = S.bass, open = id => { if ($(id).hidden) document.querySelector(`.moreb[aria-controls="${id}"]`).click(); };
+    const L = S.lead, B = S.bass, D = S.drums, open = id => { if ($(id) && $(id).hidden) document.querySelector(`.moreb[aria-controls="${id}"]`).click(); };
     if (L.part || L.inter || L.div !== 1 || L.rot || L.evolve) open('leadMore');
     if (B.div !== 1 || B.rot) open('bassMore');
+    if (D.evolve) open('drumsMore');
     const i = S.drums.rows.findIndex(r => r.rot); if (i >= 0) selectRow(i);
   };
   // the line under Start; `must` keeps it on screen on a phone too
@@ -1883,6 +1886,7 @@
     status(`Swapped. ${also.map(a => `${a}. `).join('')}The same button swaps back.`);
   });
   $('bassClr').addEventListener('click', () => { S.bass.g = grid(MAX_BASS); S.bass.tpl = 'custom'; refresh(); commit(); });
+  $('drumsClr').addEventListener('click', () => { S.drums.rows.forEach(r => { r.c = Array(16).fill(0); delete r.mine; }); S.drums.groove = 'custom'; refresh(); commit(); status('Cleared all drum rows. Undo brings them back.'); });
   $('drumHome').addEventListener('click', () => {
     if (!S.drums.rows.some(r => r.mine)) { status('Nothing to go back to: there are no Evolve changes since you last edited or loaded the drums.'); return; }
     S.drums.rows.forEach(r => { if (r.mine) { r.c = r.mine; delete r.mine; } }); paintLane('drums'); syncEuclid(); updateInfo(); commit(); status('Back to your drums');

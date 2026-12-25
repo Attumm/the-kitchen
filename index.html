@@ -170,6 +170,8 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .lh h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc,var(--ink))}
 .lh .sp{flex:1}
 .lh label{display:flex;align-items:center;gap:8px}
+.lh .inst-sel{padding:2px 4px 2px 10px;border-radius:9px;background:var(--s1);border:1px solid var(--line);color:var(--ink);font-weight:500}
+.lh .inst-sel select{border-color:var(--line)}
 .mute[aria-pressed=true]{background:var(--s3);color:var(--hot);border-color:var(--hot)}
 .moreb[aria-expanded=true]{background:var(--s3);border-color:var(--dim)}
 .morep{margin:0 0 12px;padding:10px 16px 12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
@@ -211,17 +213,19 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
   <section class="lane" id="L-chords" aria-labelledby="h-ch">
     <div class="lh">
       <h2 id="h-ch">Chords</h2>
+      <label class="inst-sel">Instrument <select data-k="pad.voice" id="padVoice" aria-label="Chords instrument"></select></label>
+      <label>Style <select data-k="pad.style" id="padStyle"></select></label>
       <label>Genre <select data-k="genre" id="genre"></select></label>
-      <select data-k="progId" id="prog" aria-label="Chord progression"></select>
-      <div class="chips" id="chips"></div>
-      <div class="bars"><button type="button" id="barDn" aria-label="One chord fewer">−</button><button type="button" id="barUp" aria-label="One chord more">+</button></div>
-      <span class="sp"></span>
+      <label>Progression <select data-k="progId" id="prog" aria-label="Chord progression"></select></label>
       <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
-      <div class="pick" id="pick" role="group" aria-label="Chords of this bar" hidden></div>
-      <label>Pad <select data-k="pad.style" id="padStyle"></select></label>
-      <select data-k="pad.voice" id="padVoice" aria-label="Pad sound"></select>
+      <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="pad.level" min="0" max="1" step="0.01" aria-label="Chords volume"></label>
       <button type="button" class="mute" data-mute="pad" aria-pressed="false">Mute</button>
+      <div style="flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px">
+        <div class="chips" id="chips"></div>
+        <div class="bars"><button type="button" id="barDn" aria-label="One chord fewer">−</button><button type="button" id="barUp" aria-label="One chord more">+</button></div>
+      </div>
+      <div class="pick" id="pick" role="group" aria-label="Chords of this bar" hidden></div>
     </div>
     <p class="help" id="progAbout" hidden></p>
     <p class="help" id="borrow" hidden></p>
@@ -280,31 +284,30 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
   <section class="lane" id="L-lead" style="--lc:var(--ice)" aria-labelledby="h-le">
     <div class="lh">
       <h2 id="h-le">Melody</h2>
-      <select data-k="lead.voice" id="leadVoice" aria-label="Melody sound"></select>
+      <label class="inst-sel">Instrument <select data-k="lead.voice" id="leadVoice" aria-label="Melody sound"></select></label>
       <button type="button" id="compose" class="go">Compose</button>
-      <button type="button" class="dsk" data-do="scramble">Random notes</button>
-      <button type="button" class="dsk" data-do="leadHome" title="Undo what Evolve changed since your last edit">Back to my version</button>
-      <button type="button" class="dsk" data-do="leadClr">Clear</button>
+      <button type="button" data-do="scramble">Random</button>
       <button type="button" id="oldNotes" hidden>Swap melodies</button>
-      <label><input type="checkbox" id="showCt" checked> Show chord notes</label>
       <button type="button" class="tg" id="longBtn" aria-pressed="false" title="Make notes ring longer: tap a square to the right of a note">Long notes</button>
-      <button type="button" class="moreb" aria-expanded="false" aria-controls="leadMore"><span class="dsk">Length, phase, evolve, Pärt</span><span class="mob">More</span></button>
+      <button type="button" data-do="leadClr">Clear</button>
+      <button type="button" class="moreb" aria-expanded="false" aria-controls="leadMore">More</button>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="lead.vol" min="0" max="1" step="0.01" aria-label="Melody volume"></label>
       <button type="button" class="mute" data-mute="lead" aria-pressed="false">Mute</button>
     </div>
     <div class="morep" id="leadMore" hidden>
-        <div class="mg mob" style="margin-bottom:8px"><button type="button" data-do="scramble">Random notes</button><button type="button" data-do="leadHome">Back to my version</button><button type="button" data-do="leadClr">Clear</button></div>
         <div class="mg">
+          <label><input type="checkbox" id="showCt" checked> Show chord notes</label>
           <label>Length <input type="range" data-k="lead.len" min="1" max="16" step="1"><output data-o="lead.len"></output></label>
           <label>Several bars <select id="leadBars"></select></label>
           <label>Speed <select data-k="lead.div"><option value="1">Normal</option><option value="2">Half</option><option value="4">Quarter</option></select></label>
           <label>Phase <select data-k="lead.rot" id="leadRot"></select></label>
           <label>Evolve <input type="range" data-k="lead.evolve" min="0" max="100" step="5"><output data-o="lead.evolve"></output></label>
+          <button type="button" data-do="leadHome" title="Undo what Evolve changed since your last edit">Back to my version</button>
           <label>Pärt voice <select data-k="lead.part"><option value="0">Off</option><option value="1">Above</option><option value="2">Below</option><option value="3">Alternating</option></select></label>
           <label><input type="checkbox" data-k="lead.inter"> Interlock (gamelan)</label>
         </div>
-        <p class="help">A Length that does not fit evenly into a bar makes the melody drift against the drums. Phase slides it one step every few loops, like Steve Reich. At the end of every second loop Evolve may make a small change, usually to one note, and it drifts back toward your version. The Pärt voice adds a bell on the nearest chord tone; the Bell line over the grid writes out each of its notes. A melody can also run over several bars: the grid then shows one bar at a time. A faded tail means the note is held.</p>
+        <p class="help" style="margin-top:8px">A Length that does not fit evenly into a bar makes the melody drift against the drums. Phase slides it one step every few loops, like Steve Reich. At the end of every second loop Evolve may make a small change, usually to one note, and it drifts back toward your version. The Pärt voice adds a bell on the nearest chord tone; the Bell line over the grid writes out each of its notes. A melody can also run over several bars: the grid then shows one bar at a time. A faded tail means the note is held.</p>
     </div>
     <div class="melnav" id="melNav" role="group" aria-label="Bar of the melody shown" hidden><button type="button" id="melPrev" aria-label="Previous bar">‹</button><span id="melWhere"></span><button type="button" id="melNext" aria-label="Next bar">›</button><button type="button" id="melFollow" hidden>Follow the song</button></div>
     <div class="addrow top"><button type="button" data-add="lead" data-dir="1">+ Higher note</button><button type="button" data-del="lead" data-dir="1" hidden></button><select id="sharpRow" aria-label="Add or remove a sharp or flat row" hidden></select></div>
@@ -316,11 +319,11 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
   <section class="lane" id="L-bass" style="--lc:var(--bass)" aria-labelledby="h-ba">
     <div class="lh">
       <h2 id="h-ba">Bass</h2>
-      <select data-k="bass.voice" id="bassVoice" aria-label="Bass sound"></select>
-      <label>Bass genre <select id="bassGenre"></select></label>
+      <label class="inst-sel">Instrument <select data-k="bass.voice" id="bassVoice" aria-label="Bass sound"></select></label>
+      <label>Genre <select id="bassGenre"></select></label>
       <label>Pattern <select data-k="bass.tpl" id="bassTpl"></select></label>
       <button type="button" id="bassClr">Clear</button>
-      <button type="button" class="moreb" aria-expanded="false" aria-controls="bassMore">Length, speed, phase</button>
+      <button type="button" class="moreb" aria-expanded="false" aria-controls="bassMore">More</button>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="bass.vol" min="0" max="1" step="0.01" aria-label="Bass volume"></label>
       <button type="button" class="mute" data-mute="bass" aria-pressed="false">Mute</button>
@@ -353,30 +356,37 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
 .eu button{width:44px;padding:0}
 #euName{color:var(--ice);font-size:14px}
 </style>
-  <section class="lane" id="L-drums" aria-labelledby="h-dr">
+  <section class="lane" id="L-drums" style="--lc:var(--hot)" aria-labelledby="h-dr">
     <div class="lh">
       <h2 id="h-dr">Drums</h2>
-      <label>Beat genre <select id="beatGenre"></select></label>
-      <label>Beat <select data-k="drums.groove" id="groove"></select></label>
-      <label><input type="checkbox" data-k="drums.fill"> Fill every 4 bars</label>
-      <label>Evolve <input type="range" data-k="drums.evolve" min="0" max="100" step="5" style="width:100px"><output data-o="drums.evolve"></output></label>
-      <button type="button" id="drumHome" title="Undo what Evolve changed since your last edit">Back to my version</button>
+      <label class="inst-sel"><span id="drumTopLbl">Row instrument</span> <select data-rk="snd" id="drumTopSnd" aria-label="Selected drum row instrument"></select></label>
+      <label>Genre <select id="beatGenre"></select></label>
+      <label>Pattern <select data-k="drums.groove" id="groove"></select></label>
+      <button type="button" id="drumsClr">Clear</button>
+      <button type="button" class="moreb" aria-expanded="false" aria-controls="drumsMore">More</button>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="drums.level" min="0" max="1" step="0.01" aria-label="Drums volume"></label>
       <button type="button" class="mute" data-mute="drums" aria-pressed="false">Mute</button>
-      <div class="gm" title="Syncopation of kick and snare. Listeners rate medium syncopation as most groovy (Witek et al., 2014).">
-        <span style="color:var(--dim);font-size:14px">Groove</span>
-        <div class="gbar" aria-hidden="true"><span class="zone"></span><i id="gmk"></i></div>
-        <span id="gmt" aria-live="polite"></span>
+    </div>
+    <div class="morep" id="drumsMore" hidden>
+      <div class="mg">
+        <label><input type="checkbox" data-k="drums.fill"> Fill every 4 bars</label>
+        <label>Evolve <input type="range" data-k="drums.evolve" min="0" max="100" step="5"><output data-o="drums.evolve"></output></label>
+        <button type="button" id="drumHome" title="Undo what Evolve changed since your last edit">Back to my version</button>
+        <div class="gm" title="Syncopation of kick and snare. Listeners rate medium syncopation as most groovy (Witek et al., 2014).">
+          <span style="color:var(--dim);font-size:14px">Groove</span>
+          <div class="gbar" aria-hidden="true"><span class="zone"></span><i id="gmk"></i></div>
+          <span id="gmt" aria-live="polite"></span>
+        </div>
       </div>
     </div>
     <p id="beatFrom" hidden></p>
     <div class="grid" id="G-drums" role="grid" aria-label="Drum grid"></div>
     <div class="addrow"><button type="button" data-add="drums">+ Add row</button></div>
-    <div class="legend"><span><i style="background:#c3c7d3"></i>Hit</span><span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--hot)"></i>Accent</span><span><i style="background:#596074"></i>Ghost</span><span><i style="background:repeating-linear-gradient(90deg,#eef0f6 0 3px,#151822 3px 5px)"></i>Roll</span><span>Tap a hit again to cycle accent, ghost, roll. Tap a row name to edit that row. While it plays, tapping a name also writes that sound in.</span></div>
+    <div class="legend"><span><i style="background:#c3c7d3"></i>Hit</span><span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--hot)"></i>Accent</span><span><i style="background:#596074"></i>Ghost</span><span><i style="background:repeating-linear-gradient(90deg,#eef0f6 0 3px,#151822 3px 5px)"></i>Roll</span><span>Tap a hit again to cycle accent, ghost, roll. Tap a row name to select &amp; change its instrument. While it plays, tapping a name also writes that sound in.</span></div>
     <div class="rowed" id="rowed">
       <div class="rtop"><h3 id="reTitle">Kick row</h3><button type="button" data-del="drums" hidden></button></div>
-      <label>Sound <select data-rk="snd" id="reSnd"></select></label>
+      <label>Instrument <select data-rk="snd" id="reSnd"></select></label>
       <label>Volume <input type="range" data-rk="level" min="0" max="1.5" step="0.05" aria-label="Volume of this drum sound"><output data-ro="level"></output></label>
       <label>Length <input type="range" data-rk="len" min="1" max="16" step="1"><output data-ro="len"></output></label>
       <label>Phase <select data-rk="rot" id="reRot"></select></label>
