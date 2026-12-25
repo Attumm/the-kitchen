@@ -1541,6 +1541,10 @@
     const families = I.groups.map(([g, label]) => [label, I.list.filter(x => x.group === g).map(x => x.id)]);
     fill('leadVoice', T.LEAD_V, 'm', families); fill('padVoice', T.PAD_V, 'c', families); fill('bassVoice', T.BASS_V, 'b', families);
     fill('reSnd', T.SOUNDS, 'd', I.drumGroups.map(([label, list]) => [label, list.map(x => x[0])]));
+    document.querySelectorAll('[data-voice-mirror]').forEach(el => {
+      const src = $(el.dataset.voiceMirror);
+      if (src && src.id !== 'groove') el.innerHTML = src.innerHTML;
+    });
   }
   function fillSelects() {
     $('scene').innerHTML = '<option value="">Choose a scene…</option>'
@@ -1621,8 +1625,10 @@
       const set = (label, l) => (l.length ? `<optgroup label="${label}">${l.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>` : '');
       $('groove').innerHTML = (here ? '' : '<option value="">Pick a beat…</option>') + set('Signature beats', list.filter(x => x.about)) + set('Plain beats', list.filter(x => !x.about))
         + '<option value="none">No drums</option><option value="custom">Your own</option>';
+      document.querySelectorAll('[data-voice-mirror="groove"]').forEach(el => { el.innerHTML = $('groove').innerHTML; });
     }
     $('groove').value = !here ? '' : g ? cur : 'custom';
+    document.querySelectorAll('[data-voice-mirror="groove"]').forEach(el => { el.value = $('groove').value; });
     const line = !g || !g.about ? '' : !stillThat(g) ? `“${g.name}” has been changed since it was loaded.`
       : g.about + (g.rec ? ` The record’s ${g.rec} bpm shows as ${g.bpm} here, because of how 12/8 is counted.` : '') + unheard(g);
     if ($('beatFrom').textContent !== line) $('beatFrom').textContent = line;
