@@ -38,23 +38,20 @@ label{color:var(--dim);font-size:15px}output{color:var(--ink);font-variant-numer
 <body class="p0">
 
 <style>
-.head{padding-top:clamp(14px,2vw,24px);padding-bottom:16px}
-.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:start}
+.head{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(32px,4.5vw,56px)}
+.hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;align-items:start}
 .crumb{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none;font-weight:500}
 .crumb:hover{color:var(--ink)}
-h1{font-size:clamp(40px,5vw,52px);display:flex;align-items:center;gap:14px}
+h1{font-size:clamp(42px,5vw,56px);display:flex;align-items:center;gap:14px}
 h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 5px rgb(255 90 60/.2)}
-.lede{color:var(--dim);margin-top:8px;max-width:62ch;font-size:16px}
-.recipe{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);max-width:60ch;font-size:14.5px;color:var(--ink)}
-.recipe strong{color:var(--ice);font-family:var(--hd);font-size:16px;letter-spacing:.01em}
-.recipe p{margin-top:5px;color:var(--dim)}
-.recipe .steps{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:13.5px;color:var(--ink)}
-.recipe .steps span{background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.recipe .share-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.recipe .share-cta small{flex:1 1 100%;color:var(--dim);font-size:13.5px}
-.start .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lede{color:var(--dim);margin-top:12px;max-width:56ch;font-size:17px;line-height:1.6}
+.recipe{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--s1);border:1px solid var(--line);max-width:56ch;font-size:15px;color:var(--ink)}
+.recipe strong{color:var(--ice);font-family:var(--hd);font-size:17px;letter-spacing:.01em}
+.recipe p{margin-top:8px;color:var(--dim);line-height:1.55}
+.recipe .share-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px}
+.start .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .start .row{display:flex;gap:10px;flex-wrap:wrap}.start select{flex:1 1 200px}
-.hint{color:var(--dim);font-size:14px;margin-top:8px;min-height:22px}
+.hint{color:var(--dim);font-size:14px;margin-top:12px;min-height:22px}
 @media(max-width:820px){.hd{grid-template-columns:1fr}}
 @media(max-width:640px){.lede .long,.start .hint:not(.must){display:none}.start .top label{font-size:14px}}
 </style>
@@ -62,13 +59,11 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
   <div class="wrap hd">
     <div>
       <h1><i></i>The Kitchen</h1>
-      <p class="lede">Let them cook — always great music based on music theory.<span class="long"> Every note is locked to a scale, every track can loop at its own length, and the rules come from pentatonic scales, Euclidean rhythms, Reich, Eno and Pärt.</span></p>
+      <p class="lede">Let them cook — always great music based on music theory.<span class="long"> Every note is locked to a scale, and every loop lines up harmoniously.</span></p>
       <div class="recipe">
         <strong>Make any Christmas tune your own</strong>
-        <p>Start from any carol on the right, then swap in any of the 102 instruments, change the key or scale (try minor, Dorian, or Lo-fi!), switch the drum groove or bass pattern, and paint your own notes on the grid.</p>
-        <div class="steps"><span>1. Pick a carol</span><span>2. Swap instruments, key &amp; beat</span><span>3. Share what you cooked up</span></div>
+        <p>Pick a carol on the right, swap in any of the 102 instruments, change the key, scale or drum beat, and share what you’ve cooked up.</p>
         <div class="share-cta">
-          <small>Cooked up a favorite tune? Send a link and show what you’ve made:</small>
           <button type="button" data-do="copyShare" class="go">Share what you cooked</button>
           <button type="button" data-do="share" aria-expanded="false" aria-controls="sharePanel">Load a friend’s tune</button>
         </div>
@@ -78,7 +73,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
       <div class="top"><label for="scene">Start from a scene</label></div>
       <div class="row"><select id="scene"></select><button type="button" id="surprise" class="go">Surprise me</button></div>
       <div class="carols" id="carols" role="group" aria-label="Christmas carols"></div>
-      <div class="row dsk" style="margin-top:8px"><button type="button" data-do="rise" title="The parts come in one bar at a time">Build it up</button></div>
+      <div class="row dsk" style="margin-top:12px"><button type="button" data-do="rise" title="The parts come in one bar at a time">Build it up</button></div>
       <p class="hint" id="sceneNote">Press Play, then paint on the grids, or tap the names on the left in time.</p>
     </div>
   </div>
@@ -86,7 +81,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 
 <style>
 .tp{position:sticky;top:0;z-index:10;background:rgb(11 12 17/.96);border-block:1px solid var(--line)}
-.tpi{display:flex;align-items:center;gap:10px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.tpi{display:flex;align-items:center;gap:12px;min-height:74px;flex-wrap:wrap;padding-block:12px}
 #play{min-width:118px;font-size:17px}
 #play svg{width:16px;height:16px;fill:currentColor}
 .bpm{display:flex;align-items:center;gap:4px}
@@ -101,7 +96,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .pages button.live{box-shadow:inset 0 -3px 0 var(--hot)}
 .ur{display:flex;gap:4px}.ur button:not([data-do]){width:44px;padding:0}.ur svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ur button:disabled{opacity:.4;cursor:default}
-#status{position:absolute;right:max(4vw,16px);top:calc(100% + 8px);background:var(--s3);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(420px,80vw)}
+#status{position:fixed;right:max(4vw,16px);bottom:18px;z-index:40;background:var(--s3);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0/.45);pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(420px,80vw)}
 #status.on{opacity:1}
 @media(max-width:640px){.pages{display:flex}#scope{display:none}#pos{min-width:0;flex:1}.tpi{gap:8px}#play{min-width:96px}.bpm label{min-width:64px}}
 </style>
@@ -122,15 +117,15 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 </div>
 
 <style>
-.song{background:var(--s1);border-bottom:1px solid var(--line);padding-block:10px 12px}
-.sg{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.song{background:var(--s1);border-bottom:1px solid var(--line);padding-block:16px 18px}
+.sg{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 .f{display:flex;align-items:center;gap:8px}
 .f input[type=range]{width:88px}
 #scale{width:200px}
 .f output{min-width:34px}
 #mood{color:var(--ink)}
 .sg .push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.cycle{margin-top:8px;color:var(--dim);font-size:15px}
+.cycle{margin-top:12px;color:var(--dim);font-size:15px}
 .cycle b{color:var(--ink);font:700 19px var(--hd)}
 #sharePanel{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 #sharePanel[hidden]{display:none}
@@ -161,11 +156,11 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 </section>
 
 <style>
-.inst{padding-block:8px 40px}
+.inst{padding-block:28px 56px}
 .inst>.wrap{display:flex;flex-direction:column}
 @media(max-width:640px){#L-lead{order:-1}#mood{display:none}}
-.lane{border-bottom:1px solid var(--line);padding-block:14px}
-.lh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
+.lane{border-bottom:1px solid var(--line);padding-block:24px}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:14px}
 .lh h2{font-size:22px;min-width:96px;display:flex;align-items:center;gap:10px}
 .lh h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc,var(--ink))}
 .lh .sp{flex:1}
@@ -193,7 +188,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .chip.peek{border-color:var(--ice);box-shadow:inset 0 -3px 0 var(--ice)}
 .chip.brw::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--ice);flex:none}
 #borrow{margin:8px 0 0}
-.carols{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.carols span{color:var(--dim);font-size:15px;flex-basis:100%}.carols button{min-height:40px;padding:0 11px;font-size:14px}
+.carols{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}.carols span{color:var(--dim);font-size:15px;flex-basis:100%;margin-bottom:2px}.carols button{min-height:40px;padding:0 12px;font-size:14px}
 .carols[hidden]{display:none}.carols button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#0b0c11}
 .bars button:disabled{opacity:.4;cursor:default}
 .bars{display:flex;gap:4px}.bars button{width:44px;padding:0;font-size:20px}
@@ -214,19 +209,24 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
     <div class="lh">
       <h2 id="h-ch">Chords</h2>
       <label class="inst-sel">Instrument <select data-k="pad.voice" id="padVoice" aria-label="Chords instrument"></select></label>
-      <label>Style <select data-k="pad.style" id="padStyle"></select></label>
       <label>Genre <select data-k="genre" id="genre"></select></label>
       <label>Progression <select data-k="progId" id="prog" aria-label="Chord progression"></select></label>
-      <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
+      <button type="button" class="moreb" aria-expanded="false" aria-controls="chordsMore">More</button>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="pad.level" min="0" max="1" step="0.01" aria-label="Chords volume"></label>
       <button type="button" class="mute" data-mute="pad" aria-pressed="false">Mute</button>
-      <div style="flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px">
-        <div class="chips" id="chips"></div>
-        <div class="bars"><button type="button" id="barDn" aria-label="One chord fewer">−</button><button type="button" id="barUp" aria-label="One chord more">+</button></div>
-      </div>
-      <div class="pick" id="pick" role="group" aria-label="Chords of this bar" hidden></div>
     </div>
+    <div class="morep" id="chordsMore" hidden>
+      <div class="mg">
+        <label>Style <select data-k="pad.style" id="padStyle"></select></label>
+        <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px">
+      <div class="chips" id="chips"></div>
+      <div class="bars"><button type="button" id="barDn" aria-label="One chord fewer">−</button><button type="button" id="barUp" aria-label="One chord more">+</button></div>
+    </div>
+    <div class="pick" id="pick" role="group" aria-label="Chords of this bar" style="margin-top:10px" hidden></div>
     <p class="help" id="progAbout" hidden></p>
     <p class="help" id="borrow" hidden></p>
   </section>
