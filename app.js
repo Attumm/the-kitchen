@@ -1503,7 +1503,7 @@
   function syncEuclid() {
     const row = S.drums.rows[selRow], k = row.c.slice(0, row.len).filter(v => v && v !== 3).length;
     $('reTitle').textContent = `${sndName(row.snd)} row`;
-    if ($('drumTopLbl')) $('drumTopLbl').textContent = `Row ${selRow + 1} instrument`;
+    if ($('drumTopLbl')) $('drumTopLbl').textContent = `Row ${selRow + 1}`;
     $('euK').max = row.len; $('euK').value = k; $('euKo').textContent = k;
     const name = EU[`${k},${row.len}`]; $('euName').textContent = name ? `E(${k},${row.len}): ${name}` : `E(${k},${row.len})`;
     $('reMute').setAttribute('aria-pressed', row.mute ? 'true' : 'false'); $('reMute').textContent = row.mute ? 'Row muted' : 'Mute row';
