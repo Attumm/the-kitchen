@@ -164,8 +164,9 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .lh h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc,var(--ink))}
 .lh .sp{flex:1}
 .lh label{display:flex;align-items:center;gap:8px}
+.lh select{max-width:136px}
 .lh .inst-sel{padding:2px 4px 2px 10px;border-radius:9px;background:var(--s1);border:1px solid var(--line);color:var(--ink);font-weight:500}
-.lh .inst-sel select{border-color:var(--line)}
+.lh .inst-sel select{border-color:var(--line);max-width:142px}
 .mute[aria-pressed=true]{background:var(--s3);color:var(--hot);border-color:var(--hot)}
 .moreb[aria-expanded=true]{background:var(--s3);border-color:var(--dim)}
 .morep{margin:0 0 12px;padding:10px 16px 12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
@@ -192,7 +193,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .bars button:disabled{opacity:.4;cursor:default}
 .bars{display:flex;gap:4px}.bars button{width:44px;padding:0;font-size:20px}
 .pick{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
-.vl{display:flex;align-items:center;gap:6px}.vl input{width:110px}
+.vl{display:flex;align-items:center;gap:6px}.vl input{width:96px}
 .pick{scroll-margin:72px 0 12px}
 .pick[hidden]{display:none}
 .pick .lbl{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--dim);font-size:14px}
@@ -201,19 +202,24 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .pick .sub{width:100%;margin:4px 0 0;color:var(--dim);font-size:14px}.pick .any{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.pick .any span{color:var(--dim);font-size:14px;margin-right:4px}
 .pick .parts{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.pick .parts button{min-width:44px}.pick .parts button[aria-pressed="true"]{border-color:var(--ice);box-shadow:inset 0 -3px 0 var(--ice)}
 .pick .parts small{font-weight:400;color:var(--dim)}.pick .parts span{color:var(--dim);font-size:14px;margin-left:6px}
-#prog{max-width:min(100%,320px)}
+#prog{max-width:210px}
 #progAbout{margin:8px 0 0}
+.ch-opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:10px}
+.ch-opts label{display:flex;align-items:center;gap:8px}
 </style>
   <section class="lane" id="L-chords" aria-labelledby="h-ch">
     <div class="lh">
       <h2 id="h-ch">Chords</h2>
       <label class="inst-sel">Instrument <select data-k="pad.voice" id="padVoice" aria-label="Chords instrument"></select></label>
-      <label>Style <select data-k="pad.style" id="padStyle"></select></label>
       <label>Genre <select data-k="genre" id="genre"></select></label>
       <label>Progression <select data-k="progId" id="prog" aria-label="Chord progression"></select></label>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="pad.level" min="0" max="1" step="0.01" aria-label="Chords volume"></label>
       <button type="button" class="mute" data-mute="pad" aria-pressed="false">Mute</button>
+    </div>
+    <div class="ch-opts">
+      <label>Style <select data-k="pad.style" id="padStyle"></select></label>
+      <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px">
       <div class="chips" id="chips"></div>
@@ -290,7 +296,6 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
     </div>
     <div class="morep" id="leadMore" hidden>
         <div class="mg">
-          <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
           <label><input type="checkbox" id="showCt" checked> Show chord notes</label>
           <label>Length <input type="range" data-k="lead.len" min="1" max="16" step="1"><output data-o="lead.len"></output></label>
           <label>Several bars <select id="leadBars"></select></label>
