@@ -1,0 +1,13 @@
+{
+  "name": "endless-music-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Step-sequencer music maker built on music theory research",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e && npm run bench && npm run profile",
+    "test:unit": "node --test tests/unit.test.js tests/holiday_generic.test.js",
+    "test:e2e": "node tests/e2e_ui.test.js",
+    "bench": "node tests/bench.js",
+    "profile": "node tests/profile.js"
+  }
+}
