@@ -49,16 +49,19 @@
       background: #e03e3e;
       box-shadow: 0 0 0 5px rgba(224, 62, 62, 0.24), 0 0 16px rgba(246, 211, 121, 0.45);
     }
-    body.xmas .c { background: #0d1a14; }
-    body.xmas .c.b { background: #13251d; }
-    body.xmas .c.tn { background: #1b2c1c; }
-    body.xmas .c.b.tn { background: #223723; }
+    body.xmas .c[data-v="0"] { background: #13271e; border-color: rgba(168, 191, 178, 0.14); }
+    body.xmas .c.b[data-v="0"] { background: #1b3529; border-color: rgba(168, 191, 178, 0.22); }
+    body.xmas .c.tn[data-v="0"] { background: #1d3020; }
+    body.xmas .c.b.tn[data-v="0"] { background: #243b26; }
     body.xmas .c.ct[data-v="0"] { background: #2a331d; }
     body.xmas .c.b.ct[data-v="0"] { background: #333e22; }
     body.xmas .c.rt[data-v="0"], body.xmas .c.b.rt[data-v="0"] { background: #474a22; }
-    body.xmas .rl.ct { border-color: #b59b4c; }
-    body.xmas .c.ph { background-color: #243e31; }
+    body.xmas .c:hover, body.xmas .c[data-v="0"]:hover, body.xmas .c.b[data-v="0"]:hover { border-color: #6a9981; }
+    body.xmas .rl.ct:not(.rt) { border-color: #b59b4c; }
+    body.xmas .c.ph { border-color: rgba(255, 255, 255, 0.45); }
     body.xmas .c.ph[data-v="0"] { background: #2d4c3d; }
+    body.xmas #G-lead .c[data-v="1"], body.xmas #G-bass .c[data-v="1"] { background: var(--on); border-color: transparent; }
+    body.xmas .chip.on { color: #fff9f5; }
     body.xmas .lh .inst-sel {
       background: rgba(246, 211, 121, 0.09);
       border-color: rgba(246, 211, 121, 0.42);

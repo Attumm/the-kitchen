@@ -245,15 +245,15 @@ body.playing .rl{touch-action:pan-y}   /* a tap on a name records; a swipe still
 .addrow [hidden],.rowed [hidden]{display:none}
 .addrow button:disabled{opacity:.4;cursor:default}
 html{overflow-anchor:none}   /* app.js keeps the pressed button in place when rows are added or removed */
-.c{min-height:0;height:30px;padding:0;border-radius:6px;background:#151822;border:1px solid transparent;touch-action:manipulation}
-.c.b{background:#1b1f2c}.c.tn{background:#18203a}.c.b.tn{background:#1d2642}
+.c{min-height:0;height:30px;padding:0;border-radius:6px;background:#151822;border:1px solid rgba(255,255,255,.06);touch-action:manipulation}
+.c.b{background:#1d2231;border-color:rgba(255,255,255,.1)}.c.tn[data-v="0"]{background:#18203a}.c.b.tn[data-v="0"]{background:#1d2642}
 .c:hover{border-color:#4a5068}
-.c.x{opacity:.18;pointer-events:none}
+.c.x{opacity:.22;pointer-events:none}
 /* chord notes of the bar shown: a light tint, the root a little brighter */
 .c.ct[data-v="0"]{background:#223054}.c.b.ct[data-v="0"]{background:#283862}.c.rt[data-v="0"],.c.b.rt[data-v="0"]{background:#33497a}
 .rl.ct{color:var(--ink);border-color:#5b7bb8}.rl.rt,.rl.rt:hover{background:var(--ice);border-color:var(--ice);color:#0b0c11}
-.c.ph{border-color:#ffffff40;background-color:#2b3044}.c.ph[data-v="0"]{background:#3a4566}
-.c[data-v="1"]{background:var(--on)}
+.c.ph{border-color:#ffffff55}.c.ph[data-v="0"]{background:#3a4566}
+.c[data-v="1"],#G-lead .c[data-v="1"],#G-bass .c[data-v="1"]{background:var(--on);border-color:transparent}
 /* a held note: its tail joins the square before it */
 #G-lead .c[data-v="2"]{background:var(--ice);opacity:.55;margin-left:-5px;border-radius:2px 6px 6px 2px}#G-lead .c.x[data-v="2"]{opacity:.12}
 /* the Pärt voice's own line: what the bell plays over each step */
