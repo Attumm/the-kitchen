@@ -208,18 +208,12 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
     <div class="lh">
       <h2 id="h-ch">Chords</h2>
       <label class="inst-sel">Instrument <select data-k="pad.voice" id="padVoice" aria-label="Chords instrument"></select></label>
+      <label>Style <select data-k="pad.style" id="padStyle"></select></label>
       <label>Genre <select data-k="genre" id="genre"></select></label>
       <label>Progression <select data-k="progId" id="prog" aria-label="Chord progression"></select></label>
-      <button type="button" class="moreb" aria-expanded="false" aria-controls="chordsMore">More</button>
       <span class="sp"></span>
       <label class="vl">Volume <input type="range" data-k="pad.level" min="0" max="1" step="0.01" aria-label="Chords volume"></label>
       <button type="button" class="mute" data-mute="pad" aria-pressed="false">Mute</button>
-    </div>
-    <div class="morep" id="chordsMore" hidden>
-      <div class="mg">
-        <label>Style <select data-k="pad.style" id="padStyle"></select></label>
-        <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
-      </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px">
       <div class="chips" id="chips"></div>
@@ -296,6 +290,7 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
     </div>
     <div class="morep" id="leadMore" hidden>
         <div class="mg">
+          <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
           <label><input type="checkbox" id="showCt" checked> Show chord notes</label>
           <label>Length <input type="range" data-k="lead.len" min="1" max="16" step="1"><output data-o="lead.len"></output></label>
           <label>Several bars <select id="leadBars"></select></label>
