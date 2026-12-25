@@ -51,7 +51,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 .recipe .share-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px}
 .start .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .start .row{display:flex;gap:10px;flex-wrap:wrap}.start select{flex:1 1 200px}
-.hint{color:var(--dim);font-size:14px;margin-top:12px;min-height:22px}
+.hint{color:var(--dim);font-size:14px;margin-top:12px}.hint:empty{display:none}
 @media(max-width:820px){.hd{grid-template-columns:1fr}}
 @media(max-width:640px){.lede .long,.start .hint:not(.must){display:none}.start .top label{font-size:14px}}
 </style>
@@ -74,7 +74,7 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
       <div class="row"><select id="scene"></select><button type="button" id="surprise" class="go">Surprise me</button></div>
       <div class="carols" id="carols" role="group" aria-label="Christmas carols"></div>
       <div class="row dsk" style="margin-top:12px"><button type="button" data-do="rise" title="The parts come in one bar at a time">Build it up</button></div>
-      <p class="hint" id="sceneNote">Press Play, then paint on the grids, or tap the names on the left in time.</p>
+      <p class="hint" id="sceneNote"></p>
     </div>
   </div>
 </header>
@@ -338,7 +338,6 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
     <p id="bassFrom" hidden></p>
     <div class="grid" id="G-bass" role="grid" aria-label="Bass grid: notes of the current chord"></div>
     <div class="addrow"><button type="button" data-add="bass">+ Add 3rd/sus</button><button type="button" data-del="bass" hidden></button></div>
-    <p class="help" style="margin-top:10px">Bass rows are counted from the chord, so the bass follows every chord change by itself. Some chords change what a row plays: on C/G, Root and Octave play G, and a row that would repeat that G plays C; where a chord has no 3rd, as in a sus chord, 3rd/sus plays its 4th, 2nd or another of its notes; where there is no perfect fifth, Fifth plays the octave or the chord’s flat or sharp fifth. The 6th and 7th rows play the chord’s own 6th or 7th where it has one, and otherwise a major 6th or a flat 7th. The 2nd row plays a flat 9th where the chord has one, and otherwise a whole step up. Roots, fifths and octaves sound clearest down low.</p>
   </section>
 
 <style>
