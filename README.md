@@ -8,7 +8,7 @@ A step-sequencer music maker that runs in the browser, built on music theory res
 
 - **Open locally:** open `index.html` directly in any modern browser (nothing to install or build).
 - **Host anywhere:** deploy as a static site (e.g., GitHub Pages).
-- **Share a song or carol:** click **Share or load** → **Copy link** to send anyone a direct `#E1z.…` URL containing your exact song, or link directly to any carol or scene (for example `#silent-night`, `#carol-of-the-bells`, or `#scene:airports`).
+- **Share a song or carol:** click **Share what you cooked** (or **Copy song link** / **Copy with message** inside the share drawer) to send anyone a direct `#E1z.…` URL containing your exact song, or link directly to any carol or scene (for example `#silent-night`, `#carol-of-the-bells`, or `#scene:airports`).
 - **Temporary Christmas theme overlay:** `christmas-overlay.js` applies the festive evergreen/gold/crimson theme, twinkling string lights, snowfall, and holiday greeting bar (with an on-page toggle). To revert to the year-round night palette later, simply remove `<script src="christmas-overlay.js"></script>` from `index.html`.
 - `sounds/` holds the recorded instruments, loaded on demand when a song uses them.
 - Where the drum beats, chord progressions, and bass patterns come from is noted, with links, in `beats.js`, `genres.js`, and `bass.js`.
