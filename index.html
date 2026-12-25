@@ -123,11 +123,6 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
 
 <style>
 .song{background:var(--s1);border-bottom:1px solid var(--line);padding-block:10px 12px}
-.inst-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.inst-bar .ib-hd{font:600 14.5px var(--hd);color:var(--ice);display:inline-flex;align-items:center;gap:6px;margin-right:2px}
-.inst-pick{display:inline-flex;align-items:center;gap:7px;padding:3px 6px 3px 11px;border-radius:10px;background:var(--s2);border:1px solid var(--ice);color:var(--ink);font-weight:600;font-size:14px}
-.inst-pick select{border-color:transparent;background:var(--s3);font-weight:600;min-height:38px}
-.inst-pick select:hover{border-color:var(--ice)}
 .sg{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .f{display:flex;align-items:center;gap:8px}
 .f input[type=range]{width:88px}
@@ -156,13 +151,6 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
       <label class="f">Meter <select data-k="meter" id="meter"><option value="16">4/4</option><option value="12">12/8</option><option value="34">3/4 (waltz)</option></select></label>
       <label class="f">Volume <input type="range" data-k="vol" min="0" max="1" step="0.01"></label>
       <div class="mob f"><button type="button" data-do="rise">Build it up</button><button type="button" data-do="copyShare" class="go">Share tune</button><button type="button" data-do="share" aria-expanded="false" aria-controls="sharePanel">Load or code</button></div>
-    </div>
-    <div class="inst-bar" aria-label="Quick instrument switcher">
-      <span class="ib-hd">🎹 Swap instruments:</span>
-      <label class="inst-pick">Melody <select data-k="lead.voice" data-voice-mirror="leadVoice" aria-label="Melody instrument"></select></label>
-      <label class="inst-pick">Chords <select data-k="pad.voice" data-voice-mirror="padVoice" aria-label="Chords instrument"></select></label>
-      <label class="inst-pick">Bass <select data-k="bass.voice" data-voice-mirror="bassVoice" aria-label="Bass instrument"></select></label>
-      <label class="inst-pick">Drum beat <select data-k="drums.groove" data-voice-mirror="groove" aria-label="Drum beat"></select></label>
     </div>
     <p class="cycle"><span id="mood"></span> <span id="cycle"></span></p>
     <div id="sharePanel" hidden>
@@ -230,8 +218,8 @@ h1 i{width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0
       <span class="sp"></span>
       <label><input type="checkbox" data-k="follow"> Melody follows chords</label>
       <div class="pick" id="pick" role="group" aria-label="Chords of this bar" hidden></div>
-      <label>Pad style <select data-k="pad.style" id="padStyle"></select></label>
-      <label class="inst-pick">Instrument <select data-k="pad.voice" id="padVoice" aria-label="Chords instrument"></select></label>
+      <label>Pad <select data-k="pad.style" id="padStyle"></select></label>
+      <select data-k="pad.voice" id="padVoice" aria-label="Pad sound"></select>
       <label class="vl">Volume <input type="range" data-k="pad.level" min="0" max="1" step="0.01" aria-label="Chords volume"></label>
       <button type="button" class="mute" data-mute="pad" aria-pressed="false">Mute</button>
     </div>
@@ -292,7 +280,7 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
   <section class="lane" id="L-lead" style="--lc:var(--ice)" aria-labelledby="h-le">
     <div class="lh">
       <h2 id="h-le">Melody</h2>
-      <label class="inst-pick">Instrument <select data-k="lead.voice" id="leadVoice" aria-label="Melody sound"></select></label>
+      <select data-k="lead.voice" id="leadVoice" aria-label="Melody sound"></select>
       <button type="button" id="compose" class="go">Compose</button>
       <button type="button" class="dsk" data-do="scramble">Random notes</button>
       <button type="button" class="dsk" data-do="leadHome" title="Undo what Evolve changed since your last edit">Back to my version</button>
@@ -328,7 +316,7 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
   <section class="lane" id="L-bass" style="--lc:var(--bass)" aria-labelledby="h-ba">
     <div class="lh">
       <h2 id="h-ba">Bass</h2>
-      <label class="inst-pick">Instrument <select data-k="bass.voice" id="bassVoice" aria-label="Bass sound"></select></label>
+      <select data-k="bass.voice" id="bassVoice" aria-label="Bass sound"></select>
       <label>Bass genre <select id="bassGenre"></select></label>
       <label>Pattern <select data-k="bass.tpl" id="bassTpl"></select></label>
       <button type="button" id="bassClr">Clear</button>
@@ -388,7 +376,7 @@ html{overflow-anchor:none}   /* app.js keeps the pressed button in place when ro
     <div class="legend"><span><i style="background:#c3c7d3"></i>Hit</span><span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--hot)"></i>Accent</span><span><i style="background:#596074"></i>Ghost</span><span><i style="background:repeating-linear-gradient(90deg,#eef0f6 0 3px,#151822 3px 5px)"></i>Roll</span><span>Tap a hit again to cycle accent, ghost, roll. Tap a row name to edit that row. While it plays, tapping a name also writes that sound in.</span></div>
     <div class="rowed" id="rowed">
       <div class="rtop"><h3 id="reTitle">Kick row</h3><button type="button" data-del="drums" hidden></button></div>
-      <label class="inst-pick">Drum sound <select data-rk="snd" id="reSnd"></select></label>
+      <label>Sound <select data-rk="snd" id="reSnd"></select></label>
       <label>Volume <input type="range" data-rk="level" min="0" max="1.5" step="0.05" aria-label="Volume of this drum sound"><output data-ro="level"></output></label>
       <label>Length <input type="range" data-rk="len" min="1" max="16" step="1"><output data-ro="len"></output></label>
       <label>Phase <select data-rk="rot" id="reRot"></select></label>
